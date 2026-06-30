@@ -1,0 +1,33 @@
+### ========================================================
+### RF001 - TESTAR LOGIN DE USUÁRIO
+### ========================================================
+POST http://localhost:3000/login
+Content-Type: application/json
+
+{
+  "email": "gestor@industria.com",
+  "senha": "123456"
+}
+
+### ========================================================
+### RF002 - TESTAR CADASTRO DE ATIVO (MAQUINÁRIO)
+### ========================================================
+POST http://localhost:3000/ativos
+Content-Type: application/json
+
+{
+  "nome": "Torno Mecanico CNC",
+  "modelo": "Titan X-300",
+  "numeroSerie": "BR-2025-CNC01"
+}
+
+### ========================================================
+### RF003 - TESTAR ABERTURA DE ORDEM DE SERVIÇO
+### ========================================================
+POST http://localhost:3000/os
+Content-Type: application/json
+
+{
+  "descricao": "Falha de calibração no eixo de rotação principal.",
+  "ativoId": 1
+}

@@ -1,18 +1,19 @@
 // prisma/schema.prisma
+
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
+  url      = env("DATABASE_URL") // Voltou a funcionar perfeitamente aqui!
 }
 
 model Usuario {
-  id       Int      @id @default(autoincrement())
-  email    String   @unique
-  senha    String
-  cargo    String   
+  id    Int    @id @default(autoincrement()) // Isso gera o serial automático (1, 2, 3...)
+  email String @unique
+  senha String
+  cargo String
 }
 
 model Ativo {
