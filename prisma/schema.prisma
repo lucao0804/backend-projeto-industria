@@ -1,0 +1,34 @@
+// prisma/schema.prisma
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Usuario {
+  id       Int      @id @default(autoincrement())
+  email    String   @unique
+  senha    String
+  cargo    String   
+}
+
+model Ativo {
+  id           Int      @id @default(autoincrement())
+  nome         String
+  modelo       String
+  numeroSerie  String   @unique
+  ordensServico OrdemServico[]
+}
+
+model OrdemServico {
+  id          Int      @id @default(autoincrement())
+  descricao   String
+  status      String   @default("ABERTA") 
+  dataAbertura DateTime @default(now())
+  
+  ativoId     Int
+  ativo       Ativo    @relation(fields: [ativoId], references: [id])
+}
